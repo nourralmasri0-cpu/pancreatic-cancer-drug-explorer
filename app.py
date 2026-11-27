@@ -28,7 +28,7 @@ st.warning(
 # FILE PATHS
 # ==========================================
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_DIR / "03_Depmap"
 
 STAT_FILE = DATA_DIR / "PRISM_Mutation_Drug_Sensitivity_Statistical_Results.csv"
