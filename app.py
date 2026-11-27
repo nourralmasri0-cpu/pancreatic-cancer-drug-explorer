@@ -1,4 +1,4 @@
-﻿
+
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -15,6 +15,9 @@ st.set_page_config(
     layout="wide"
 )
 
+
+st.success("Terms accepted. You may access the research explorer.")
+
 st.title("Pancreatic Cancer Drug Sensitivity Explorer")
 st.caption("Exploratory preclinical research | PRISM cell-line data")
 
@@ -28,13 +31,47 @@ st.warning(
 # FILE PATHS
 # ==========================================
 
-PROJECT_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(__file__).resolve().parent
+
+if (APP_DIR.parent / "03_Depmap").exists():
+    PROJECT_DIR = APP_DIR.parent
+else:
+    PROJECT_DIR = APP_DIR
+
 DATA_DIR = PROJECT_DIR / "03_Depmap"
+TERMS_FILE = PROJECT_DIR / "TERMS_OF_USE.md"
 
 STAT_FILE = DATA_DIR / "PRISM_Mutation_Drug_Sensitivity_Statistical_Results.csv"
 ROBUST_FILE = DATA_DIR / "PRISM_Mutation_Drug_Sensitivity_R2_Robustness.csv"
 POOLED_FILE = DATA_DIR / "PRISM_Mutation_Drug_Sensitivity_Pooled_Correction.csv"
 MUTATION_FILE = DATA_DIR / "PRISM_Pancreatic_HTS002_Mutation_Analysis.csv"
+TERMS_FILE = PROJECT_DIR / "TERMS_OF_USE.md"
+
+# ==========================================
+# TERMS OF USE AND VISITOR AGREEMENT
+# ==========================================
+
+st.header("Terms of Use")
+
+if TERMS_FILE.exists():
+    terms_text = TERMS_FILE.read_text(encoding="utf-8")
+
+    with st.expander("Read the complete DepMap Terms of Use", expanded=False):
+        st.markdown(terms_text)
+else:
+    st.error("Terms of Use document is missing.")
+    st.stop()
+
+accepted = st.checkbox(
+    "I have read and agree to the DepMap Terms of Use. "
+    "I will use this tool for non-commercial research purposes only."
+)
+
+if not accepted:
+    st.info("Please accept the Terms of Use to access the research explorer.")
+    st.stop()
+
+st.success("Terms accepted. You may access the research explorer.")
 
 
 # ==========================================
